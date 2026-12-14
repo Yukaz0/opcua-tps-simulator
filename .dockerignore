@@ -1,0 +1,6 @@
+/target
+.git
+simulator-opcua.json
+simulator-opcua.json.tmp
+/pki
+.DS_Store

@@ -1,0 +1,136 @@
+:root {
+  color-scheme: light dark;
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+
+  --text-xs: 0.78rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.18rem;
+  --text-xl: 1.42rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: 2.35rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+
+  --control-h: 38px;
+  --control-h-sm: 32px;
+  --container: 1440px;
+  --gutter: 24px;
+  --rule-hair: 1px;
+  --radius-card: 10px;
+  --radius-pill: 6px;
+  --tracking-display: -0.025em;
+  --display-weight: 600;
+  --body-weight: 400;
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky-nav: 300;
+  --z-modal: 400;
+  --z-toast: 500;
+
+  /* Furrow light tokens */
+  --color-paper: oklch(96% 0.011 85);
+  --color-paper-2: oklch(99.3% 0.004 85);
+  --color-paper-3: oklch(92% 0.015 85);
+  --color-ink: oklch(18% 0.006 60);
+  --color-ink-2: oklch(30% 0.008 60);
+  --color-muted: oklch(45% 0.012 60);
+  --color-rule: oklch(86% 0.013 85);
+  --color-rule-2: oklch(76% 0.015 85);
+
+  --color-accent: oklch(70% 0.19 40);
+  --color-accent-ink: oklch(18% 0.006 60);
+  --color-accent-soft: oklch(91% 0.05 50);
+  --color-focus: oklch(58% 0.19 40);
+
+  --color-ok: oklch(46% 0.12 150);
+  --color-ok-soft: oklch(92% 0.04 150);
+  --color-warn: oklch(54% 0.14 75);
+  --color-warn-soft: oklch(93% 0.05 80);
+  --color-error: oklch(52% 0.18 25);
+  --color-error-soft: oklch(93% 0.04 25);
+  --color-water: oklch(52% 0.07 232);
+  --color-water-soft: oklch(92% 0.03 232);
+
+  --shadow-card: 0 1px 2px oklch(18% 0.006 60 / 0.07);
+  --shadow-key: inset 0 1px 0 oklch(99.5% 0.004 85), 0 1px 1px oklch(18% 0.006 60 / 0.08);
+  --shadow-key-accent: inset 0 1px 0 oklch(99.5% 0.004 85 / 0.35), inset 0 -1px 0 oklch(18% 0.006 60 / 0.12);
+  --color-backdrop: oklch(18% 0.006 60 / 0.45);
+
+  --font-display: "Red Hat Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Red Hat Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-outlier: "Red Hat Mono", ui-monospace, "Cascadia Mono", "DejaVu Sans Mono", monospace;
+}
+
+[data-mode="dark"] {
+  --body-weight: 350;
+  --color-paper: oklch(15% 0.010 85);
+  --color-paper-2: oklch(19% 0.011 85);
+  --color-paper-3: oklch(23% 0.012 85);
+  --color-ink: oklch(94% 0.007 85);
+  --color-ink-2: oklch(82% 0.009 85);
+  --color-muted: oklch(68% 0.012 85);
+  --color-rule: oklch(30% 0.012 85);
+  --color-rule-2: oklch(40% 0.014 85);
+
+  --color-accent: oklch(75% 0.16 40);
+  --color-accent-ink: oklch(16% 0.01 60);
+  --color-accent-soft: oklch(28% 0.05 45);
+  --color-focus: oklch(78% 0.16 40);
+
+  --color-ok: oklch(72% 0.12 150);
+  --color-ok-soft: oklch(24% 0.04 150);
+  --color-warn: oklch(78% 0.13 75);
+  --color-warn-soft: oklch(26% 0.04 75);
+  --color-error: oklch(72% 0.16 25);
+  --color-error-soft: oklch(25% 0.05 25);
+  --color-water: oklch(73% 0.08 232);
+  --color-water-soft: oklch(25% 0.03 232);
+
+  --shadow-card: none;
+  --shadow-key: none;
+  --shadow-key-accent: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode]) {
+    --body-weight: 350;
+    --color-paper: oklch(15% 0.010 85);
+    --color-paper-2: oklch(19% 0.011 85);
+    --color-paper-3: oklch(23% 0.012 85);
+    --color-ink: oklch(94% 0.007 85);
+    --color-ink-2: oklch(82% 0.009 85);
+    --color-muted: oklch(68% 0.012 85);
+    --color-rule: oklch(30% 0.012 85);
+    --color-rule-2: oklch(40% 0.014 85);
+
+    --color-accent: oklch(75% 0.16 40);
+    --color-accent-ink: oklch(16% 0.01 60);
+    --color-accent-soft: oklch(28% 0.05 45);
+    --color-focus: oklch(78% 0.16 40);
+
+    --color-ok: oklch(72% 0.12 150);
+    --color-ok-soft: oklch(24% 0.04 150);
+    --color-warn: oklch(78% 0.13 75);
+    --color-warn-soft: oklch(26% 0.04 75);
+    --color-error: oklch(72% 0.16 25);
+    --color-error-soft: oklch(25% 0.05 25);
+    --color-water: oklch(73% 0.08 232);
+    --color-water-soft: oklch(25% 0.03 232);
+
+    --shadow-card: none;
+    --shadow-key: none;
+    --shadow-key-accent: none;
+  }
+}

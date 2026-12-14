@@ -1,0 +1,37 @@
+[package]
+name = "ua-wire"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+description = "Pure-Rust OPC UA binary codec, UACP/UASC framing, and Basic256Sha256 crypto"
+
+[dependencies]
+aes = "0.8"
+cbc = "0.1"
+hmac = "0.12"
+pkcs8 = "0.10"
+rand = "0.8"
+rsa = { version = "0.9", features = ["sha2"] }
+sha1 = "0.10"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["io-util", "net", "sync", "time"] }
+x509-cert = "0.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+too_many_lines = "allow"

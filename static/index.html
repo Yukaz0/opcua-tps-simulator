@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simulator RTU &amp; TPS OPC UA</title>
+  <meta name="description" content="Workbench simulator server OPC UA gardu induk dan pembangkit beban TPS.">
+  <script>
+    (function () {
+      var m = localStorage.getItem("opcua-sim-theme");
+      if (m === "light" || m === "dark") document.documentElement.dataset.mode = m;
+    })();
+  </script>
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a href="#bay" class="brand-mark" aria-label="Beranda Simulator OPC UA">
+        <span class="brand-badge" aria-hidden="true">UA</span>
+        <span>opcua-tps</span>
+      </a>
+      <button type="button" class="endpoint-chip num" id="copy-endpoint" title="Salin endpoint OPC UA">
+        <span id="endpoint-text">Memuat endpoint…</span>
+      </button>
+      <nav class="nav-tabs" aria-label="Navigasi simulator">
+        <a href="#bay" class="nav-tab" data-route="bay">Perangkat gardu</a>
+        <a href="#space" class="nav-tab" data-route="space">Address space</a>
+        <a href="#tps" class="nav-tab" data-route="tps">Generator TPS</a>
+        <a href="#log" class="nav-tab" data-route="log">Log &amp; server</a>
+      </nav>
+      <div class="topbar__actions">
+        <span class="status-chip" id="conn-chip" role="status">Memuat…</span>
+        <button type="button" class="btn btn--primary" id="add-point-btn">Tambah node</button>
+        <button type="button" class="icon-btn" id="theme-btn" aria-label="Ganti tema terang atau gelap" title="Ganti tema terang atau gelap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="app-main">
+    <div class="banner" id="error-banner" hidden role="alert">
+      <span id="error-text">Terjadi kesalahan koneksi.</span>
+      <button type="button" class="btn btn--sm" id="retry-btn">Muat ulang</button>
+    </div>
+
+    <div class="skeleton-stack" id="loading-view">
+      <div class="skeleton-block"></div>
+      <div class="skeleton-block"></div>
+    </div>
+
+    <section id="view-bay" hidden aria-label="Perangkat gardu"></section>
+    <section id="view-space" hidden aria-label="Address space OPC UA"></section>
+    <section id="view-tps" hidden aria-label="Generator TPS"></section>
+    <section id="view-log" hidden aria-label="Log dan pengaturan server"></section>
+  </main>
+
+  <dialog id="point-dialog" aria-labelledby="dialog-title">
+    <form id="point-form" method="dialog" novalidate>
+      <div class="dialog-head">
+        <h2 id="dialog-title">Tambah node OPC UA</h2>
+        <button type="button" class="btn btn--sm" id="dialog-close">Tutup</button>
+      </div>
+      <div class="dialog-body" id="dialog-fields"></div>
+      <div class="dialog-foot">
+        <button type="button" class="btn" id="dialog-cancel">Batal</button>
+        <button type="submit" class="btn btn--primary" id="dialog-save">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" hidden role="status"></div>
+</body>
+</html>

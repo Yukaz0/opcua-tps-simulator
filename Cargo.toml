@@ -1,0 +1,49 @@
+[workspace]
+members = [".", "crates/ua-wire"]
+resolver = "2"
+
+[package]
+name = "simulator-opcua-tps"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.80"
+publish = false
+description = "OPC UA Substation RTU & High-Rate TPS Load Simulator"
+
+[dependencies]
+ua-wire = { path = "crates/ua-wire" }
+axum = "0.7"
+futures-util = { version = "0.3", default-features = false }
+pkcs8 = "0.10"
+rand = "0.8"
+rcgen = { version = "0.14", default-features = false, features = ["ring", "pem"] }
+rsa = { version = "0.9", features = ["pem", "sha2"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+x509-cert = "0.2"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+module_name_repetitions = "allow"
+struct_excessive_bools = "allow"
+cast_precision_loss = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_possible_wrap = "allow"
+too_many_lines = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

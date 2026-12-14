@@ -1,0 +1,99 @@
+{
+  "_keterangan": {
+    "ringkasan": "Template import konfigurasi simulator-opcua-tps. Bagian _keterangan diabaikan saat import.",
+    "settings": "bind_ip, port (default 4840), application_name, application_uri, namespace_uri, security_basic256sha256, allow_anonymous, username, password, coerce_numeric_writes.",
+    "points": {
+      "folder": "Nama folder di Address Space (Objects -> Folder/<nama>).",
+      "ioa": "Opsional integer NodeId numerik (ns=2;i=<ioa>) untuk langganan FEP.",
+      "tag": "Wajib unik dalam namespace (ns=2;s=<tag>).",
+      "data_type": "boolean | int32 | uint32 | float | double | string",
+      "access": "read_only | read_write",
+      "role": "breaker_status | breaker_command | local_remote | tap_position | relay_setting | setpoint | telesignal | telemetry | counter",
+      "quality": "good | good_local_override | uncertain | uncertain_last_usable | bad | bad_sensor_failure | bad_comm_error | bad_out_of_service",
+      "sim": "null atau { mode: random|sine|ramp|toggle, min, max, period_s }"
+    }
+  },
+  "settings": {
+    "bind_ip": "0.0.0.0",
+    "port": 4840,
+    "application_name": "OPC UA RTU & TPS Simulator",
+    "application_uri": "urn:opcua:simulator",
+    "namespace_uri": "urn:opcua:rtu",
+    "security_basic256sha256": true,
+    "allow_anonymous": true,
+    "username": "operator",
+    "password": "",
+    "coerce_numeric_writes": true
+  },
+  "folders": ["Bay_Incoming", "Pengukuran"],
+  "points": [
+    {
+      "id": 1,
+      "folder": "Bay_Incoming",
+      "name": "CB Incoming Status",
+      "namespace": 2,
+      "ioa": 101,
+      "tag": "CB_INC.Status",
+      "data_type": "int32",
+      "access": "read_only",
+      "role": { "kind": "breaker_status" },
+      "value": 2,
+      "unit": "",
+      "quality": "good",
+      "sim": null
+    },
+    {
+      "id": 2,
+      "folder": "Bay_Incoming",
+      "name": "CB Incoming L/R",
+      "namespace": 2,
+      "ioa": 102,
+      "tag": "CB_INC.LR",
+      "data_type": "boolean",
+      "access": "read_write",
+      "role": { "kind": "local_remote", "invert": false },
+      "value": 1,
+      "unit": "",
+      "quality": "good",
+      "sim": null
+    },
+    {
+      "id": 3,
+      "folder": "Bay_Incoming",
+      "name": "CB Incoming Command",
+      "namespace": 2,
+      "ioa": 201,
+      "tag": "CB_INC.Command",
+      "data_type": "int32",
+      "access": "read_write",
+      "role": {
+        "kind": "breaker_command",
+        "feedback_id": 1,
+        "travel_ms": 1500,
+        "lr_id": 2,
+        "local": false,
+        "command_mode": "single_operate",
+        "pulse_ms": null
+      },
+      "value": 1,
+      "unit": "",
+      "quality": "good",
+      "sim": null
+    },
+    {
+      "id": 4,
+      "folder": "Pengukuran",
+      "name": "Tegangan Busbar",
+      "namespace": 2,
+      "ioa": 301,
+      "tag": "PM_INC.Voltage",
+      "data_type": "double",
+      "access": "read_only",
+      "role": { "kind": "telemetry" },
+      "value": 20.1,
+      "unit": "kV",
+      "quality": "good",
+      "sim": { "mode": "sine", "min": 19.7, "max": 20.4, "period_s": 45 }
+    }
+  ]
+}

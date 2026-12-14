@@ -1,0 +1,14 @@
+name: simulator-opcua-tps
+
+services:
+  simulator-opcua-tps:
+    build: .
+    ports:
+      - "${HTTP_PORT:-6767}:6767"
+      - "${OPCUA_PORT:-4840}:4840"
+    volumes:
+      - simulator_data:/data
+    restart: unless-stopped
+
+volumes:
+  simulator_data:
