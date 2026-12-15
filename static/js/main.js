@@ -4,16 +4,26 @@ import { renderBay } from "./render-bay.js";
 import { renderLog } from "./render-log.js";
 import { renderSpace } from "./render-space.js";
 import { renderTps } from "./render-tps.js";
-import { routeFromHash, store } from "./store.js";
+import { isControlActive, routeFromHash, store } from "./store.js";
+
+let pendingLiveRender = false;
 
 function applySnapshot(snap) {
   store.state = snap;
   store.loading = false;
   store.netError = "";
-  renderAll();
+  pendingLiveRender = false;
+  renderAll(false);
 }
 
-function renderAll() {
+function applyLiveSnapshot(snap) {
+  store.state = snap;
+  store.loading = false;
+  store.netError = "";
+  renderAll(true);
+}
+
+function renderAll(live = false) {
   const loadingEl = document.getElementById("loading-view");
   const errBanner = document.getElementById("error-banner");
   const errText = document.getElementById("error-text");
@@ -66,7 +76,21 @@ function renderAll() {
   }
   if (store.loading || !s) return;
 
-  if (store.route === "bay" && views.bay) renderBay(views.bay, applySnapshot);
+  if (store.route === "bay" && views.bay) {
+    if (renderBay(views.bay, applySnapshot, { live }) === false) {
+      pendingLiveRender = true;
+    } else {
+      pendingLiveRender = false;
+    }
+    return;
+  }
+
+  const activeView = views[store.route];
+  if (live && isControlActive(activeView)) {
+    pendingLiveRender = true;
+    return;
+  }
+  pendingLiveRender = false;
   if (store.route === "space" && views.space) renderSpace(views.space, applySnapshot);
   if (store.route === "tps" && views.tps) renderTps(views.tps, applySnapshot);
   if (store.route === "log" && views.log) renderLog(views.log, applySnapshot);
@@ -124,9 +148,35 @@ function init() {
     loadInitial();
   };
 
+  const mainEl = document.getElementById("app-main");
+  const flushPending = () => {
+    const activeView = document.getElementById(`view-${store.route}`);
+    if (pendingLiveRender && !isControlActive(activeView)) {
+      pendingLiveRender = false;
+      renderAll(true);
+    }
+  };
+  if (mainEl) {
+    mainEl.addEventListener("pointerdown", (ev) => {
+      const ctrl = ev.target.closest("input, select, textarea");
+      store.pointerControl = ctrl;
+    });
+    window.addEventListener("pointerup", () => {
+      store.pointerControl = null;
+      queueMicrotask(flushPending);
+    });
+    window.addEventListener("pointercancel", () => {
+      store.pointerControl = null;
+      queueMicrotask(flushPending);
+    });
+    mainEl.addEventListener("focusout", () => {
+      queueMicrotask(flushPending);
+    });
+  }
+
   renderAll();
   loadInitial();
-  connectEvents(applySnapshot, (msg) => {
+  connectEvents(applyLiveSnapshot, (msg) => {
     store.netError = msg;
     renderAll();
   });

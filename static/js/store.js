@@ -8,7 +8,15 @@ export const store = {
   selectedPointId: null,
   logCategory: "Semua",
   tracePaused: false,
+  pointerControl: null,
 };
+
+export function isControlActive(container) {
+  if (!container) return false;
+  const isCtrl = (el) =>
+    el && (el.tagName === "INPUT" || el.tagName === "SELECT" || el.tagName === "TEXTAREA") && container.contains(el);
+  return isCtrl(document.activeElement) || isCtrl(store.pointerControl);
+}
 
 export function routeFromHash() {
   const raw = (location.hash || "#bay").replace(/^#/, "");
